@@ -9,6 +9,7 @@ import net.opengis.swe.v20.Text
 import net.opengis.swe.v20.Time
 import org.sensorhub.android.ui.R
 import org.sensorhub.android.SensorHubService
+import org.sensorhub.android.ui.features.sensors.data.SensorRegistry
 import org.sensorhub.android.ui.features.sensors.data.SensorUiEntry
 import org.sensorhub.api.data.IDataProducer
 import org.sensorhub.api.data.IStreamingDataInterface
@@ -24,8 +25,9 @@ class SensorCardReader(private val context: Context) {
                 val module = modules.firstOrNull {
                     it.localID == sensor.runtimeModuleId
                 }
+                val binding = SensorRegistry.binding(sensor)
                 val outputs = (module as? IDataProducer)?.outputs?.values?.toList().orEmpty().filter { output ->
-                    sensor.runtime.matchesOutput(output)
+                    binding.matchesOutput(output)
                 }
                 val status = when {
                     !running -> ReadingStatus.UNAVAILABLE

@@ -1,7 +1,6 @@
 package org.sensorhub.android.ui.features.dashboard
 
 import android.content.Context
-import androidx.annotation.StringRes
 import org.sensorhub.android.R
 import org.sensorhub.android.SensorHubService
 import org.sensorhub.impl.client.sost.SOSTClient
@@ -195,36 +194,3 @@ class ServerStatusReader(private val context: Context) {
         }
     }
 }
-
-enum class EnabledSensorCategory(@StringRes val labelRes: Int) {
-    ALL(R.string.category_all),
-    ATTENTION(R.string.category_attn),
-    ON_DEVICE(R.string.category_on_device),
-    BLUETOOTH(R.string.category_bluetooth),
-    USB(R.string.category_usb),
-    OTHERS(R.string.category_others),
-}
-
-data class DataStreamStatusUi(
-    val outputName: String,
-    val statusText: String,
-    val isOk: Boolean
-)
-
-data class SensorGroupUi(
-    val sensorId: String,
-    val sensorName: String,
-    val streams: List<DataStreamStatusUi>,
-    val allOk: Boolean
-)
-
-data class ServerStatusUi(
-    val clientId: String,
-    val serverName: String,
-    val clientMode: String,
-    val allOk: Boolean,
-    val moduleState: String = "",
-    val errorText: String? = null,
-    val statusMsg: String? = null,
-    val sensorGroups: List<SensorGroupUi> = emptyList()
-)

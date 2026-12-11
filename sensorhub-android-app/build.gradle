@@ -12,13 +12,19 @@ repositories {
 
 dependencies {
     testImplementation "junit:junit:4.13.2"
-    api project(':sensorhub-android-lib')
+    implementation project(':sensorhub-android-ui')
 
+    // MQTT (ProxySensor, SOSServiceWithIPC)
     implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
     implementation 'org.eclipse.paho:org.eclipse.paho.android.service:1.1.1'
+
+    // Needed directly by app-side code (styles.xml theme, SecurePrefs, SensorHubConfigFactory, etc.)
     implementation 'com.google.android.material:material:1.9.0'
     implementation 'androidx.preference:preference:1.2.0'
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'com.github.tony19:logback-android:3.0.0'
 
+    // Driver/service modules — wired in app, not in the shared UI lib
     implementation project(path: ':sensorhub-datastore-h2')
     implementation project(path: ':sensorhub-service-consys')
     implementation 'org.sensorhub:sensorhub-service-discovery:2.0.1-SNAPSHOT'
@@ -29,12 +35,8 @@ dependencies {
     implementation project(':sensorhub-android-controller')
     implementation project(':sensorhub-android-template')
     implementation project(':sensorhub-driver-android')
-    implementation 'org.slf4j:slf4j-api:2.0.9'
-    implementation 'com.github.tony19:logback-android:3.0.0'
 
-    implementation "com.squareup.okhttp3:okhttp:4.12.0"
-
-    // compose deps
+    // Compose (app owns NavHost and Scaffold)
     implementation platform('androidx.compose:compose-bom:2024.02.02')
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-tooling-preview'
@@ -42,16 +44,9 @@ dependencies {
     implementation 'androidx.compose.material:material-icons-extended'
     implementation 'androidx.activity:activity-compose:1.8.2'
     implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
-    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.7.0'
     debugImplementation 'androidx.compose.ui:ui-tooling'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'
     implementation("androidx.navigation:navigation-compose:2.8.4")
-
-    // Map
-    implementation 'org.osmdroid:osmdroid-android:6.1.20'
-    // implementation 'org.osmdroid:osmdroid-wms:6.1.20'
-    // implementation 'org.osmdroid:osmdroid-mapsforge:6.1.20'
-    // implementation 'org.osmdroid:osmdroid-geopackage:6.1.20'
 }
 
 allprojects {

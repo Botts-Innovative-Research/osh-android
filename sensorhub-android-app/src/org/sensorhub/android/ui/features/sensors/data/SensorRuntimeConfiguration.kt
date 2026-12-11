@@ -192,7 +192,7 @@ object SensorRuntimeConfiguration {
         sensorsConfig.autoStart = true
         sensorsConfig.lastUpdated = sensorsLastUpdated
         SensorRegistry.entries.forEach { sensor ->
-            (sensor.runtime as? SensorBinding.Android)?.configure?.invoke(sensorsConfig, sensor.isEnabled(prefs))
+            (SensorRegistry.binding(sensor) as? SensorBinding.Android)?.configure?.invoke(sensorsConfig, sensor.isEnabled(prefs))
         }
 
         sensorsConfig.selectedCameraId = SensorSettings.camera.read(prefs).toInt()
@@ -225,7 +225,7 @@ object SensorRuntimeConfiguration {
         modules.add(sensorsConfig)
         val build = SensorBuildContext(context, prefs, modules, sensorsConfig, deviceID)
         SensorRegistry.enabledSensorEntries(prefs).forEach { sensor ->
-            val binding = sensor.runtime as? SensorBinding.Dedicated ?: return@forEach
+            val binding = SensorRegistry.binding(sensor) as? SensorBinding.Dedicated ?: return@forEach
             val driver = binding.create(build, sensor)
             driver.id = binding.moduleId
             driver.name = "${binding.moduleName} [$deviceName]"

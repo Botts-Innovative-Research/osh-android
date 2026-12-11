@@ -33,6 +33,7 @@ import org.sensorhub.android.ui.features.nodes.ondevice.LocalServiceSettings
 import org.sensorhub.android.ui.features.dashboard.SensorCardReader
 import org.sensorhub.android.ui.features.dashboard.SensorCardUi
 import org.sensorhub.android.ui.features.dashboard.ServerStatusReader
+import org.sensorhub.android.ui.features.dashboard.HubUiState
 import org.sensorhub.android.ui.features.dashboard.ServerStatusUi
 import org.sensorhub.api.module.ModuleEvent.ModuleState
 import org.sensorhub.impl.sensor.android.AndroidSensorsConfig
@@ -69,9 +70,9 @@ class SensorHubViewModel(private val application: Application) : AndroidViewMode
                 val modules = service?.sensorHub?.moduleRegistry?.loadedModules.orEmpty()
                 activeSensors = SensorRegistry.entries.filter { sensor ->
                     val module = modules.firstOrNull { it.localID == sensor.runtimeModuleId }
-                    when (val runtime = sensor.runtime) {
+                    when (val binding = SensorRegistry.binding(sensor)) {
                         is SensorBinding.Android -> (module?.configuration as? AndroidSensorsConfig)
-                            ?.let(runtime.isEnabled) ?: false
+                            ?.let(binding.isEnabled) ?: false
                         is SensorBinding.Dedicated -> module != null
                     }
                 }
@@ -250,14 +251,4 @@ private data class HubSnapshot(
     val servers: List<ServerStatusUi>,
     val status: ModuleState,
     val hasError: Boolean,
-)
-
-data class HubUiState(
-    val runName: String = "",
-    val hubStatus: ModuleState = ModuleState.LOADED,
-    val sensorCards: List<SensorCardUi> = emptyList(),
-    val serverStatuses: List<ServerStatusUi> = emptyList(),
-    val connecting: Boolean = false,
-    val serviceConnected: Boolean = false,
-    val error: String? = null,
 )
