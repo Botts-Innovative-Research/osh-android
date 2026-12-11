@@ -1,45 +1,18 @@
 package org.sensorhub.android.ui.features.dashboard
 
 import android.content.Context
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import net.opengis.swe.v20.Count
 import net.opengis.swe.v20.DataArray
 import net.opengis.swe.v20.DataComponent
 import net.opengis.swe.v20.Quantity
 import net.opengis.swe.v20.Text
 import net.opengis.swe.v20.Time
-import org.sensorhub.android.R
+import org.sensorhub.android.ui.R
 import org.sensorhub.android.SensorHubService
 import org.sensorhub.android.ui.features.sensors.data.SensorUiEntry
-import org.sensorhub.android.ui.components.OSHExpandableCard
-import org.sensorhub.android.ui.theme.OSHTheme
 import org.sensorhub.api.data.IDataProducer
 import org.sensorhub.api.data.IStreamingDataInterface
-import java.text.DateFormat
-import java.util.Date
 import java.util.Locale
-
-enum class ReadingStatus { LIVE, WAITING, STALE, UNAVAILABLE }
-data class MeasurementUi(val label: String, val value: String = "—")
-data class SensorCardUi(
-    val id: String,
-    val title: String,
-    val status: ReadingStatus,
-    val measurements: List<MeasurementUi> = emptyList(),
-    val lastReadingTime: Long? = null
-)
 
 class SensorCardReader(private val context: Context) {
     fun read(service: SensorHubService?, sensors: List<SensorUiEntry>, includeMeasurements: Boolean = true): List<SensorCardUi> {
@@ -111,83 +84,5 @@ class SensorCardReader(private val context: Context) {
         value == Double.NEGATIVE_INFINITY -> "−∞"
         !value.isFinite() -> "—"
         else -> String.format(Locale.getDefault(), "%.${decimals}f", value)
-    }
-}
-
-@Composable
-internal fun SensorOutputCard(
-    sensor: SensorCardUi,
-    expanded: Boolean? = null,
-    onExpandChange: ((Boolean) -> Unit)? = null
-) {
-    val status = when (sensor.status) {
-        ReadingStatus.LIVE -> "ok"
-        ReadingStatus.WAITING, ReadingStatus.STALE -> "nok"
-        ReadingStatus.UNAVAILABLE -> "error"
-    }
-    OSHExpandableCard(
-        title = sensor.title,
-        status = status,
-        expanded = expanded,
-        onExpandChange = onExpandChange,
-        collapsedContent = {
-            Text(
-                sensor.lastReadingTime?.let {
-                    stringResource(R.string.dashboard_last_reading,
-                        DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.MEDIUM).format(Date(it)))
-                } ?: stringResource(R.string.dashboard_no_reading_yet),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        },
-        expandedContent = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                sensor.measurements.forEach { row ->
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp)
-                    ) {
-                        Text(
-                            row.label,
-                            Modifier.weight(1f),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                        Text(row.value, modifier = Modifier.widthIn(max = 160.dp), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-        }
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun SensorCardsPreview() {
-    OSHTheme {
-        Column(
-            Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            SensorOutputCard(
-                SensorCardUi(
-                    "orient_e",
-                    "Euler Orientation",
-                    ReadingStatus.LIVE,
-                    listOf(
-                    MeasurementUi(
-                        "Heading angle",
-                        "125.400 deg"
-                    ),
-                    MeasurementUi(
-                        "Pitch angle",
-                        "2.100 deg"
-                    ),
-                    MeasurementUi(
-                        "Roll angle",
-                        "−0.300 deg"
-                    )
-                )))
-        }
     }
 }

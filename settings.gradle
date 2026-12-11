@@ -1,5 +1,6 @@
 rootProject.name = 'osh-android'
 def includeBaseDir = "$rootDir/submodules"
+include ':sensorhub-android-ui'
 gradle.ext.oshCoreDir = "$includeBaseDir/osh-core"
 
 // include builds from other repos

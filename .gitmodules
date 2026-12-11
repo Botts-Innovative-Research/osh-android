@@ -2,3 +2,6 @@
 	path = submodules/osh-core
 	url = git@github.com:kalynstricklin/osh-core.git
 	branch = android
+[submodule "sensorhub-android-ui"]
+	path = sensorhub-android-ui
+	url = git@github.com:Botts-Innovative-Research/sensorhub-android-ui.git
