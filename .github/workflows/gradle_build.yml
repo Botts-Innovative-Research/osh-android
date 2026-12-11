@@ -29,6 +29,8 @@ jobs:
           packages: ''
 
       - name: Build APK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           chmod +x ./gradlew
           ./gradlew build -x test
