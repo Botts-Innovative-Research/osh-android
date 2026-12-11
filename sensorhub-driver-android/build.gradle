@@ -8,8 +8,8 @@ dependencies {
   //api 'org.sensorhub:sensorhub-driver-videocam:[1.0,2.0)'
   //api 'org.sensorhub:sensorhub-process-vecmath:[1.0,2.0)'
   api project(':sensorhub-core')
-  api project(':sensorhub-driver-videocam')
-  api project(':sensorhub-process-vecmath')
+  api 'org.sensorhub:sensorhub-driver-videocam:1.0.0'
+  api 'org.sensorhub:sensorhub-process-vecmath:1.0.0'
   api project(':sensorhub-android-service')
   testImplementation 'junit:junit:4.12'
 

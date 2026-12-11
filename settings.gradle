@@ -20,20 +20,6 @@ def repos = [
                 'sensorhub-service-consys',
                 'sensorhub-utils-kryo',
                 'sensorhub-datastore-h2',
-        ],
-        'osh-addons'  : [
-                'comm/sensorhub-comm-ble',
-                'comm/sensorhub-comm-ble-dbus',
-                'services/sensorhub-service-video',
-                'sensors/video/sensorhub-driver-videocam',
-                'sensors/positioning/sensorhub-driver-trupulse',
-//        'sensors/others/sensorhub-driver-meshtastic',
-                'sensors/weather/sensorhub-driver-kestrel',
-                'sensors/health/sensorhub-driver-angelsensor',
-                'processing/sensorhub-process-vecmath',
-                'processing/sensorhub-process-geoloc',
-                'services/sensorhub-service-discovery',
-                'util/sensorhub-lib-rules-engine'
         ]
 ]
 
