@@ -3,7 +3,7 @@ ext.compileSdkVersion = 34
 ext.minSdkVersion = 33
 ext.targetSdkVersion = 34
 ext.buildToolsVersion = "34.0.0"
-version = '5.0.1'
+version = '5.0.3'
 
 buildscript {
     ext.kotlin_version = '1.9.22'
@@ -25,6 +25,22 @@ subprojects {
         mavenCentral()
         google()
         maven { url 'https://jitpack.io' }
+        maven {
+            name = 'osh-core'
+            url = uri("https://maven.pkg.github.com/opensensorhub/osh-core")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+        maven {
+            name = 'osh-addons'
+            url = uri("https://maven.pkg.github.com/opensensorhub/osh-addons")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
     }
 
     if (!project.projectDir.parent.endsWith('osh-android')) {
@@ -72,9 +88,7 @@ subprojects {
         resolutionStrategy.dependencySubstitution {
             // force use of local projects
             substitute(module('org.sensorhub:sensorhub-core')).using(project(':sensorhub-core'))
-            substitute(module('org.sensorhub:sensorhub-comm-ble')).using(project(':sensorhub-comm-ble'))
             substitute(module('org.sensorhub:sensorhub-service-swe')).using(project(':sensorhub-service-swe'))
-            substitute(module('org.sensorhub:sensorhub-service-video')).using(project(':sensorhub-service-video'))
             substitute(module('org.sensorhub:sensorhub-service-consys')).using(project(':sensorhub-service-consys'))
 
             // override objenesis version to get new android instantiators

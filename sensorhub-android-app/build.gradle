@@ -21,7 +21,7 @@ dependencies {
 
     implementation project(path: ':sensorhub-datastore-h2')
     implementation project(path: ':sensorhub-service-consys')
-    implementation project(path: ':sensorhub-service-discovery')
+    implementation 'org.sensorhub:sensorhub-service-discovery:2.0.1-SNAPSHOT'
     implementation project(':sensorhub-android-ste')
     implementation project(':sensorhub-android-meshtastic')
     implementation project(':sensorhub-android-polar')
