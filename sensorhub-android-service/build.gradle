@@ -8,7 +8,7 @@ dependencies {
   //api 'org.sensorhub:sensorhub-driver-videocam:[1.0,2.0)'
   //api 'org.sensorhub:sensorhub-process-vecmath:[1.0,2.0)'
   api project(':sensorhub-core')
-  api 'org.sensorhub:sensorhub-comm-ble:' + oshCoreVersion
+  api 'org.sensorhub:sensorhub-comm-ble:2.0-beta2'
   api project(':sensorhub-service-consys')
   api project(':sensorhub-service-swe')
   api 'javax.xml.stream:stax-api:1.0-2'
