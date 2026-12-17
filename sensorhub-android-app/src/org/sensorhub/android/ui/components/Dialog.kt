@@ -383,7 +383,7 @@ private fun DialogNoDismissPreview() {
         OSHAlertDialogWithoutDismiss(
             onConfirmation = {},
             dialogText = "A software platform for building smart sensor networks and the internet of things",
-            dialogTitle = "OSH-Android",
+            dialogTitle = stringResource(R.string.app_name),
             icon = Icons.Filled.Info
         )
     }

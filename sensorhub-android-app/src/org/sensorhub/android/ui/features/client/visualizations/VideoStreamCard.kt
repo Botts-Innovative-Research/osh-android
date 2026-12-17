@@ -30,8 +30,6 @@ import org.sensorhub.android.ui.features.client.data.RemoteVisualization
 import org.sensorhub.android.ui.features.client.data.StreamStatus
 import org.sensorhub.android.ui.components.OSHCard
 import org.sensorhub.android.ui.components.StatusDot
-import org.sensorhub.android.ui.theme.ControlOverlay
-import org.sensorhub.android.ui.theme.ControlSurface
 import org.sensorhub.android.ui.theme.OSHShapes
 import org.sensorhub.android.ui.theme.Dimensions
 
@@ -81,13 +79,13 @@ fun VideoStreamCard(
                     .padding(top = Dimensions.contentGap)
                     .aspectRatio(16f / 9f)
                     .clip(OSHShapes.medium)
-                    .background(ControlSurface)
+                    .background(MaterialTheme.colorScheme.surface)
             ) {
                 VideoFrame(renderer)
                 if (status != StreamStatus.RECEIVING) Box(
                     Modifier
                         .fillMaxSize()
-                        .background(ControlOverlay),
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)),
                     contentAlignment = Alignment.Center
                 ) { Text(status.message(), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton(
@@ -97,7 +95,7 @@ fun VideoStreamCard(
                         .padding(Dimensions.contentGap)
                         .size(Dimensions.controlButtonSize)
                         .clip(CircleShape)
-                        .background(ControlOverlay)
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f))
                 ) {
                     Icon(
                         if (status == StreamStatus.RECEIVING) Icons.Filled.Pause else Icons.Filled.PlayArrow,

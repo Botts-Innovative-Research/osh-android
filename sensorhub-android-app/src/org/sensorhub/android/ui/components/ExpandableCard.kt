@@ -36,6 +36,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import org.sensorhub.android.R
+import org.sensorhub.android.ui.theme.Dimensions
+import org.sensorhub.android.ui.theme.Elevation
 import org.sensorhub.android.ui.theme.OSHTheme
 
 @Composable
@@ -45,6 +47,7 @@ fun OSHExpandableCard(
     expanded: Boolean? = null,
     onExpandChange: ((Boolean) -> Unit)? = null,
     status: String? = null,
+    compact: Boolean = false,
     collapsedContent: @Composable ColumnScope.() -> Unit = {},
     expandedContent: @Composable ColumnScope.() -> Unit
 ) {
@@ -63,18 +66,18 @@ fun OSHExpandableCard(
         onClick = { toggleExpanded() },
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp),
+            .padding(vertical = 4.dp),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 0.dp
+            defaultElevation = Elevation.none,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        // compact: header is just the 48dp toggle button's height, so the card stays a minimal touch target
+        Column(modifier = if (compact) Modifier.padding(start = 16.dp, end = 4.dp) else Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -106,8 +109,10 @@ fun OSHExpandableCard(
                 enter = expandVertically(),
                 exit = shrinkVertically()
             ) {
-                Column {
-                    Spacer(modifier = Modifier.height(8.dp))
+                Column(
+                    if (compact) Modifier.padding(end = 12.dp, bottom = 12.dp) else Modifier
+                ) {
+                    if (!compact) Spacer(modifier = Modifier.height(8.dp))
                     expandedContent()
                 }
             }
@@ -145,13 +150,12 @@ fun OSHExpandableSwitchCard(
             .padding(vertical = 4.dp),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(
-            defaultElevation = 0.dp
+            defaultElevation = Elevation.none,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
@@ -264,7 +268,7 @@ private fun ExpandableCardCollapsedPreview() {
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF121212)
+@Preview(showBackground = true, backgroundColor = 0xFF272727)
 @Composable
 private fun ExpandableCardExpandedPreview() {
     OSHTheme {

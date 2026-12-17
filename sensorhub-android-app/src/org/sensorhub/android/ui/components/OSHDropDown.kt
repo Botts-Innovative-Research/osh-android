@@ -33,8 +33,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import org.sensorhub.android.ui.theme.OverlayDark
-import org.sensorhub.android.ui.theme.OverlayLight
 
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
@@ -76,7 +74,7 @@ fun <T> OSHDropDown(
                     ) {
                         selectedItems.forEach { item ->
                             Surface(
-                                color = OverlayDark,
+                                color = MaterialTheme.colorScheme.surfaceVariant,
                                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                 shape = RoundedCornerShape(24.dp),
                                 modifier = Modifier.padding(end = 8.dp, bottom = 4.dp),

@@ -3,30 +3,25 @@ package org.sensorhub.android.ui.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Map
-import androidx.compose.material.icons.filled.Monitor
-import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import org.sensorhub.android.ui.theme.OSHTheme
-import org.sensorhub.android.ui.theme.Elevation
-import org.sensorhub.android.ui.theme.OverlayLight
 import org.sensorhub.android.R
+import org.sensorhub.android.ui.theme.Elevation
+import org.sensorhub.android.ui.theme.OSHTheme
 
 @Composable
 fun Navbar(
@@ -60,7 +55,7 @@ fun Navbar(
     )
 
     NavigationBar(
-        containerColor = MaterialTheme.colorScheme.primary,
+        containerColor = MaterialTheme.colorScheme.background,
         tonalElevation = Elevation.none,
     ) {
         navigationItems.forEach { item ->
@@ -79,16 +74,13 @@ fun Navbar(
                     Icon(painter = painterResource(it), contentDescription = item.title)
                 }
             },
-            label = {
-                Text(
-                    item.title,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            },
+            label = { Text(item.title) },
             colors = NavigationBarItemDefaults.colors(
-                selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                unselectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                indicatorColor = OverlayLight,
+                selectedIconColor = MaterialTheme.colorScheme.primary,
+                unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                selectedTextColor = MaterialTheme.colorScheme.primary,
+                unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                indicatorColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f),
             )
 
         )}

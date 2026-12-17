@@ -34,19 +34,21 @@ import org.sensorhub.android.ui.theme.Spacing
 @Composable
 fun OSHCard(
     modifier: Modifier = Modifier,
+    border: BorderStroke? = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant),
+    selected: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.background,
+            contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = Elevation.none,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        border = border,
         content = content
     )
 }
@@ -63,13 +65,13 @@ fun OSHSensorCard(
             .padding(vertical = Dimensions.cardOuterVertical),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface
         ),
         elevation = CardDefaults.cardElevation(
             defaultElevation = Elevation.none,
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+//        border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant),
         content = content
     )
 }

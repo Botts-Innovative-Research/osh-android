@@ -36,55 +36,43 @@ enum class AppThemePreference {
 }
 
 private val OSHDarkColorScheme = darkColorScheme(
-    primary = Primary,
-    onPrimary = OnPrimary,
-    primaryContainer = PrimaryContainer,
-    onPrimaryContainer = OnPrimaryContainer,
-    secondary = Secondary,
-    onSecondary = OnSecondary,
-    secondaryContainer = SecondaryContainer,
-    onSecondaryContainer = OnSecondaryContainer,
-    tertiary = Tertiary,
-    onTertiary = OnTertiary,
-    tertiaryContainer = TertiaryContainer,
-    onTertiaryContainer = OnTertiaryContainer,
-    error = Error,
-    onError = OnError,
-    errorContainer = ErrorContainer,
-    onErrorContainer = OnErrorContainer,
-    background = Background,
-    onBackground = OnBackground,
-    surface = Surface,
-    onSurface = OnSurface,
-    surfaceVariant = SurfaceVariant,
-    onSurfaceVariant = OnSurfaceVariant,
-    outline = Outline
+    primary = DarkColors.Primary,
+    onPrimary = DarkColors.OnPrimary,
+    primaryContainer = DarkColors.PrimaryContainer,
+    onPrimaryContainer = DarkColors.OnPrimaryContainer,
+    secondary = DarkColors.Secondary,
+    onSecondary = DarkColors.OnSecondary,
+    secondaryContainer = DarkColors.SurfaceVariant,
+    onSecondaryContainer = DarkColors.OnSurface,
+    error = DarkColors.Error,
+    onError = DarkColors.OnError,
+    background = DarkColors.Background,
+    onBackground = DarkColors.OnBackground,
+    surface = DarkColors.Surface,
+    onSurface = DarkColors.OnSurface,
+    surfaceVariant = DarkColors.SurfaceVariant,
+    onSurfaceVariant = DarkColors.Neutral,
+    outline = DarkColors.Neutral
 )
 
 private val OSHLightColorScheme = lightColorScheme(
-    primary = Primary,
-    onPrimary = OnPrimary,
-    primaryContainer = Color(0xFFFFFFFF),
-    onPrimaryContainer = Color(0xFF381000),
-    secondary = Color(0xFF5F5E5E),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE5E2E1),
-    onSecondaryContainer = Color(0xFF1C1B1B),
-    tertiary = Color(0xFF9C4325),
-    onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFFFFFFF),
-    onTertiaryContainer = Color(0xFF351000),
-    error = Color(0xFFBA1A1A),
-    onError = Color.White,
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    background = Color.White,
-    onBackground = Color(0xFF201A18),
-    surface = Color.White,
-    onSurface = Color(0xFF201A18),
-    surfaceVariant = Color.Transparent,
-    onSurfaceVariant = Color.Black,
-    outline = Color(0xE0E0E0E0),
+    primary = LightColors.Primary,
+    onPrimary = LightColors.OnPrimary,
+    primaryContainer = LightColors.PrimaryContainer,
+    onPrimaryContainer = LightColors.OnPrimaryContainer,
+    secondary = LightColors.Secondary,
+    onSecondary = LightColors.OnSecondary,
+    secondaryContainer = LightColors.SurfaceVariant,
+    onSecondaryContainer = LightColors.OnSurface,
+    error = LightColors.Error,
+    onError = LightColors.OnError,
+    background = LightColors.Background,
+    onBackground = LightColors.OnBackground,
+    surface = LightColors.Surface,
+    onSurface = LightColors.OnSurface,
+    surfaceVariant = LightColors.SurfaceVariant,
+    onSurfaceVariant = LightColors.Neutral,
+    outline = LightColors.Neutral
 )
 
 @Immutable
@@ -93,16 +81,29 @@ data class OshStatusColors(
     val onSuccess: Color,
     val warning: Color,
     val onWarning: Color,
+    val info: Color,
+    val onInfo: Color,
 )
 
-private val DefaultStatusColors = OshStatusColors(
-    success = SuccessContainer,
-    onSuccess = OnSuccessContainer,
-    warning = WarningContainer,
-    onWarning = OnWarningContainer,
+private val DarkStatusColors = OshStatusColors(
+    success = DarkColors.Success,
+    onSuccess = DarkColors.OnSuccess,
+    warning = DarkColors.Warning,
+    onWarning = DarkColors.OnWarning,
+    info = DarkColors.Info,
+    onInfo = DarkColors.OnInfo,
 )
 
-val LocalOshStatusColors = staticCompositionLocalOf { DefaultStatusColors }
+private val LightStatusColors = OshStatusColors(
+    success = LightColors.Success,
+    onSuccess = LightColors.OnSuccess,
+    warning = LightColors.Warning,
+    onWarning = LightColors.OnWarning,
+    info = LightColors.Info,
+    onInfo = LightColors.OnInfo,
+)
+
+val LocalOshStatusColors = staticCompositionLocalOf { DarkStatusColors }
 
 @Composable
 fun OSHTheme(content: @Composable () -> Unit) {
@@ -118,6 +119,7 @@ fun OSHTheme(content: @Composable () -> Unit) {
         AppThemePreference.DARK -> true
     }
     val colorScheme = if (useDarkTheme) OSHDarkColorScheme else OSHLightColorScheme
+    val statusColors = if (useDarkTheme) DarkStatusColors else LightStatusColors
 
     DisposableEffect(prefs) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -134,16 +136,16 @@ fun OSHTheme(content: @Composable () -> Unit) {
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = AccentOrange.toArgb()
-            window.navigationBarColor = colorScheme.surface.toArgb()
+            window.statusBarColor = colorScheme.background.toArgb()
+            window.navigationBarColor = colorScheme.background.toArgb()
             WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = false
+                isAppearanceLightStatusBars = !useDarkTheme
                 isAppearanceLightNavigationBars = !useDarkTheme
             }
         }
     }
 
-    CompositionLocalProvider(LocalOshStatusColors provides DefaultStatusColors) {
+    CompositionLocalProvider(LocalOshStatusColors provides statusColors) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = OSHTypography,

@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.net.toUri
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -15,21 +14,21 @@ import androidx.navigation.navArgument
 import org.sensorhub.android.R
 import org.sensorhub.android.ui.SensorHubViewModel
 import org.sensorhub.android.ui.components.EdgeSwipeContainer
-import org.sensorhub.android.ui.features.client.visualizations.FullscreenMap
+import org.sensorhub.android.ui.features.client.NodeSystemsScreen
 import org.sensorhub.android.ui.features.client.OshClientScreen
 import org.sensorhub.android.ui.features.client.OshClientViewModel
-import org.sensorhub.android.ui.features.client.NodeSystemsScreen
 import org.sensorhub.android.ui.features.client.SystemDetailRoute
+import org.sensorhub.android.ui.features.client.visualizations.FullscreenMap
 import org.sensorhub.android.ui.features.dashboard.DashboardRoute
-import org.sensorhub.android.ui.features.settings.help.FaqItem
-import org.sensorhub.android.ui.features.settings.help.HelpFaqScreen
 import org.sensorhub.android.ui.features.maps.MapScreen
 import org.sensorhub.android.ui.features.nodes.NodeScreen
 import org.sensorhub.android.ui.features.nodes.ondevice.OnDeviceNodeScreen
-import org.sensorhub.android.ui.features.sensors.SensorsScreen
 import org.sensorhub.android.ui.features.nodes.servers.ServerFormScreen
 import org.sensorhub.android.ui.features.nodes.servers.ServerProfilesScreen
+import org.sensorhub.android.ui.features.sensors.SensorsScreen
 import org.sensorhub.android.ui.features.settings.SettingsScreen
+import org.sensorhub.android.ui.features.settings.help.FaqItem
+import org.sensorhub.android.ui.features.settings.help.HelpFaqScreen
 
 @Composable
 fun OSHNavHost(

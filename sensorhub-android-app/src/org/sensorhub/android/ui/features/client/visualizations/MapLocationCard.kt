@@ -40,7 +40,6 @@ import org.sensorhub.android.ui.features.client.data.RemoteVisualization
 import org.sensorhub.android.ui.features.client.data.StreamStatus
 import org.sensorhub.android.ui.components.OSHCard
 import org.sensorhub.android.ui.components.StatusDot
-import org.sensorhub.android.ui.theme.ControlSurface
 import org.sensorhub.android.ui.theme.OSHShapes
 import org.sensorhub.android.ui.theme.Dimensions
 
@@ -74,7 +73,7 @@ fun MapLocationCard(
                     .padding(top = Dimensions.contentGap)
                     .aspectRatio(16f / 9f)
                     .clip(OSHShapes.medium)
-                    .background(ControlSurface)
+                    .background(MaterialTheme.colorScheme.surface)
             ) {
                 if (position == null) {
                     Box(

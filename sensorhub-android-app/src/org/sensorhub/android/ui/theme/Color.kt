@@ -2,76 +2,71 @@ package org.sensorhub.android.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Primary
-val Primary = Color(0xFFE64A19)
-val OnPrimary = Color(0xFFFFFFFF)
-val PrimaryContainer = Color(0xFF7A2D17)
-val OnPrimaryContainer = Color(0xFFFFDBCF)
+// ── Light palette ──
+object LightColors {
+    val Background = Color(0xFFFFFFFF)
+    val Surface = Color(0xFFF5F5F5)
+    val SurfaceVariant = Color(0xFFE5E5E5)
 
-// Secondary
-val Secondary = Color(0xFF9E9E9E)
-val OnSecondary = Color(0xFF0A0A0A)
-val SecondaryContainer = Color(0xFF3A3A3A)
-val OnSecondaryContainer = Color(0xFFE0E0E0)
+    val Primary = Color(0xFFE64A19)
+    val PrimaryContainer = Color(0xFF7A2D17)
 
-// Tertiary
-val Tertiary = Color(0xFFFF7043)
-val OnTertiary = Color(0xFFFFFFFF)
-val TertiaryContainer = Color(0xFF4E1700)
-val OnTertiaryContainer = Color(0xFFFFCCBC)
+    val Secondary = Color(0xFF659EAF)
 
-// Error
-val Error = Color(0xFFEC695B)
-val OnError = Color(0xFF690005)
-val ErrorContainer = Color(0xFF93000A)
-val OnErrorContainer = Color(0xFFFFDAD6)
+    val Neutral = Color(0xFF666666)
 
-// Background & Surface
-val Background = Color(0xFF272727)
-val OnBackground = Color(0xFFE0E0E0)
-val Surface = Color(0xFF212121)
-val OnSurface = Color(0xFFE0E0E0)
-val SurfaceVariant = Color(0xFF454545)
-val OnSurfaceVariant = Color(0xFFFFFFFF)
-val Outline = Color(0xFF505050)
+    // Content
+    val OnBackground = Color(0xFF272727)
+    val OnSurface = Color(0xFF272727)
+    val OnPrimary = Color(0xFFFFFFFF)
+    val OnPrimaryContainer = Color(0xFF410002)
+    val OnSecondary = Color(0xFFFFFFFF)
 
-// Text
-val TextPrimary = Color(0xFFFFFFFF)
-val TextSecondary = Color(0xFFBDBDBD)
-val TextMuted = Color(0xFF757575)
+    // Semantic
+    val Error = Color(0xFFD95C5C)
+    val OnError = Color(0xFFFFFFFF)
 
-// Accent
-val AccentOrange = Color(0xFFE64A19)
-val AccentOrangeDark = Color(0xFFBF360C)
-val AccentOrangeDim = Color(0x1AE64A19)
+    val Warning = Color(0xFFE5B85C)
+    val OnWarning = Color(0xFF272727)
 
-// Toolbar
-val ToolbarBg = Color(0xFFE64A19)
-val ToolbarTitle = Color(0xFFFFFFFF)
+    val Success = Color(0xFF5FBF7B)
+    val OnSuccess = Color(0xFF272727)
 
-// Bottom Nav
-val BottomNavBg = Color(0xFF121212)
-val BottomNavSelected = Color(0xFFE64A19)
-val BottomNavUnselected = Color(0xFF757575)
+    val Info = Color(0xFF659EAF)
+    val OnInfo = Color(0xFFFFFFFF)
+}
 
-// Status
-val Success = Color(0xFF4CAF50)
-val Warning = Color(0xFFFF9800)
-val Unknown = Color(0xFF757575)
-val SuccessContainer = Color(0xFF0E3B1B)
-val OnSuccessContainer = Color(0xFFB7F7C6)
-val WarningContainer = Color(0xFF4B3500)
-val OnWarningContainer = Color(0xFFFFDEA6)
+// ── Dark palette ──
+object DarkColors {
+    // Core
+    val Background = Color(0xFF272727)
+    val Surface = Color(0xFF333333)
+    val SurfaceVariant = Color(0xFF454545)
 
-// Overlays
-val OverlayLight = Color(0x1AFFFFFF)
-val OverlayDark = Color(0x88E64A19)
-val ControlSurface = Color(0xFF1A1A1A)
-val ControlOverlay = Color(0xCC1A1A1A)
-val ControlButtonTop = Color(0xD92E343D)
-val ControlButtonBottom = Color(0xD914171C)
-val ControlButtonPressed = Color(0xCC1B6EC2)
+    val Primary = Color(0xFFE64A19)
+    val PrimaryContainer = Color(0xFF7A2D17)
 
-// Cards & Dialogs
-val CardInfoBg = Color(0xFF212121)
-val DialogBg = Color(0xFF212121)
+    val Secondary = Color(0xFF659EAF)
+
+    val Neutral = Color(0xFFC1BDBD)
+
+    // Contenet
+    val OnBackground = Color(0xFFEAE7E8)
+    val OnSurface = Color(0xFFEAE7E8)
+    val OnPrimary = Color(0xFFFFFFFF)
+    val OnPrimaryContainer = Color(0xFF410002)
+    val OnSecondary = Color(0xFFFFFFFF)
+
+    // Semanitc
+    val Error = Color(0xFFD95C5C)
+    val OnError = Color(0xFFFFFFFF)
+
+    val Warning = Color(0xFFE5B85C)
+    val OnWarning = Color(0xFF272727)
+
+    val Success = Color(0xFF5FBF7B)
+    val OnSuccess = Color(0xFF272727)
+
+    val Info = Color(0xFF659EAF)
+    val OnInfo = Color(0xFFFFFFFF)
+}

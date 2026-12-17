@@ -18,7 +18,6 @@ import org.sensorhub.android.R
 import org.sensorhub.android.ui.components.OSHExpandableCard
 import org.sensorhub.android.ui.components.OSHTopAppBarWithBack
 import org.sensorhub.android.ui.theme.OSHTheme
-import org.sensorhub.android.ui.theme.Primary
 
 
 @Composable
@@ -55,7 +54,7 @@ fun HelpFaqScreen(
                         Text(
                             text = item.title.uppercase(),
                             style = MaterialTheme.typography.labelLarge,
-                            color = Primary,
+                            color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 4.dp, vertical = 12.dp)

@@ -25,10 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.MaterialTheme
 import org.sensorhub.android.ui.theme.OSHTheme
-import org.sensorhub.android.ui.theme.OnPrimary
-import org.sensorhub.android.ui.theme.Primary
-import org.sensorhub.android.ui.theme.SecondaryContainer
 
 
 private val PillShape = RoundedCornerShape(25)
@@ -46,8 +44,8 @@ fun OSHButton(
         enabled = enabled,
         shape = PillShape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = Primary,
-            contentColor = OnPrimary
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary
         ),
 
     ) {
@@ -114,9 +112,9 @@ fun OSHSegmentedButton(
                 selected = index == selectedIndex,
                 label = { Text(label, maxLines = 1) },
                 colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = Primary,
-                    activeContentColor = OnPrimary,
-                    activeBorderColor = Primary
+                    activeContainerColor = MaterialTheme.colorScheme.primary,
+                    activeContentColor = MaterialTheme.colorScheme.onPrimary,
+                    activeBorderColor = MaterialTheme.colorScheme.primary
                 ),
                 icon = {},
             )
@@ -150,8 +148,8 @@ private fun SegmentedButtonPreview() {
 fun OSHAddFAB(onClick: () -> Unit = {}) {
     FloatingActionButton(
         onClick = onClick,
-        containerColor = Primary,
-        contentColor = OnPrimary,
+        containerColor = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
     ) {
         Icon(imageVector = Icons.Default.Add, contentDescription = "Add new item")
     }

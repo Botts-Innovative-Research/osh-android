@@ -20,7 +20,7 @@
     </string-array>
 
     <string-array name="faq_questions">
-        <item>¿Qué es OpenSensorHub EdgeX?</item>
+        <item>¿Qué es OpenSensorHub ?</item>
         <item>¿Cómo me conecto a un servidor?</item>
         <item>¿Cómo empiezo a transmitir datos de sensores?</item>
         <item>¿Cuál es la diferencia entre ConSysAPI y SOS-T?</item>
@@ -38,7 +38,7 @@
     </string-array>
 
     <string-array name="faq_answers">
-        <item>OpenSensorHub EdgeX es una aplicación de agregación y transmisión de sensores. Recopila datos de los sensores integrados de su dispositivo y periféricos Bluetooth conectados, y luego transmite esos datos a un servidor OpenSensorHub en tiempo real. Convierte su dispositivo Android en un nodo de computación en el borde para redes de sensores IoT.</item>
+        <item>OpenSensorHub  es una aplicación de agregación y transmisión de sensores. Recopila datos de los sensores integrados de su dispositivo y periféricos Bluetooth conectados, y luego transmite esos datos a un servidor OpenSensorHub en tiempo real. Convierte su dispositivo Android en un nodo de computación en el borde para redes de sensores IoT.</item>
         <item>Vaya a la pestaña Ajustes, toque \"Administrar servidores\" y luego toque el botón de agregar. Ingrese un nombre para el perfil, la dirección del servidor, puerto y ruta del endpoint. También puede configurar la autenticación (usuario/contraseña u OAuth) y habilitar TLS/SSL si su servidor lo requiere.</item>
         <item>Primero, habilite los sensores deseados en la pestaña Sensores. Luego, asegúrese de tener al menos un perfil de servidor configurado y habilitado en la pestaña Ajustes. Finalmente, toque el botón de reproducción en el Panel para iniciar la transmisión. Puede monitorear el estado de cada servicio desde la pantalla de Estado de la app.</item>
 
@@ -57,7 +57,7 @@
 
         <item>Vaya a Preferencias de la app (toque el ícono de engranaje en la barra de herramientas del Panel), luego toque \"Apariencia\". Puede elegir entre Predeterminado del sistema (sigue el tema de su dispositivo), Claro u Oscuro.</item>
         <item>La dirección IP de su dispositivo se muestra en Preferencias de la app, bajo el campo \"Dirección IP del dispositivo\". Esta es la dirección que otros dispositivos o servicios pueden usar para contactar su dispositivo en la red local.</item>
-        <item>OpenSensorHub EdgeX requiere Android 14 (nivel de API 34) o superior.</item>
+        <item>OpenSensorHub  requiere Android 14 (nivel de API 34) o superior.</item>
     </string-array>
 
 </resources>
