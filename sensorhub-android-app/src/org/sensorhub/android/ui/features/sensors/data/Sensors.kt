@@ -150,6 +150,17 @@ object SensorRegistry {
             permissions = setOf(SensorPermission.COARSE_LOCATION),
         ),
         SensorUiEntry(
+            "battery",
+            "battery_enabled",
+            R.string.sensor_battery,
+            SensorCategory.ON_DEVICE,
+            runtime = SensorBinding.Android(
+                configure = { config, enabled -> config.activateBattery = enabled },
+                isEnabled = { it.activateBattery },
+                matchesOutput = { it is AndroidBatteryOutput },
+            ),
+        ),
+        SensorUiEntry(
             "camera",
             "cam_enabled",
             R.string.sensor_video,

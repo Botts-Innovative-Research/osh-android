@@ -66,6 +66,7 @@
     <string name="sensor_video">Video Data</string>
     <string name="sensor_video_roll">Video Roll</string>
     <string name="sensor_audio">Audio</string>
+    <string name="sensor_battery">Battery</string>
 
     <string name="device_name">Device Name</string>
     <string name="device_ip_address">Device IP Address</string>

@@ -148,6 +148,10 @@ public class AndroidSensorsDriver extends AbstractSensorModule<AndroidSensorsCon
             }
         }
 
+        // create data interface for battery
+        if (config.activateBattery)
+            addOutput(new AndroidBatteryOutput(this), false);
+
         // create data interfaces for cameras
         if (androidContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY))
         {
