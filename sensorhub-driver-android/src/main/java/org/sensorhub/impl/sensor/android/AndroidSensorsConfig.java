@@ -52,6 +52,7 @@ public class AndroidSensorsConfig extends SensorConfig
     public VideoEncoderConfig videoConfig = new VideoEncoderConfig();
     public boolean outputVideoRoll = false;
     public boolean activateMicAudio = false;
+    public boolean activateBattery = false;
     public AudioEncoderConfig audioConfig = new AudioEncoderConfig();
 
     public String uidExtension;

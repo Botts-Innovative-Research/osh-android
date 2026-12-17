@@ -28,7 +28,7 @@ import org.vast.swe.helper.GeoPosHelper;
 
 
 /**
- * Output for template WiFi access point scan results
+ * Example output: a timestamp and one text field
  *
  * @author Kalyn Stricklin
  * @since April 6, 2026
@@ -37,8 +37,8 @@ public class Output extends AbstractSensorOutput<Sensor>
 {
     DataComponent dataStruct;
     DataEncoding dataEncoding;
-    private static final String SENSOR_OUTPUT_NAME = "wifiScan";
-    private static final String SENSOR_OUTPUT_LABEL = "WiFi Access Point Scan";
+    private static final String SENSOR_OUTPUT_NAME = "templateData";
+    private static final String SENSOR_OUTPUT_LABEL = "Template Data";
     private static final Logger logger = LoggerFactory.getLogger(Output.class);
 
     protected Output(Sensor parent) {
@@ -51,7 +51,7 @@ public class Output extends AbstractSensorOutput<Sensor>
         dataStruct = fac.createRecord()
                 .name(SENSOR_OUTPUT_NAME)
                 .label(SENSOR_OUTPUT_LABEL)
-                .definition(SWEHelper.getPropertyUri("WifiScanResult"))
+                .definition(SWEHelper.getPropertyUri("TemplateData"))
                 .addField("time", fac.createTime()
                         .asSamplingTimeIsoUTC()
                         .label("Sampling Time")
@@ -86,7 +86,7 @@ public class Output extends AbstractSensorOutput<Sensor>
 
     @Override
     public double getAverageSamplingPeriod() {
-        return 10.0;
+        return parentSensor.getConfiguration().samplingPeriodMs / 1000.0;
     }
 
     @Override

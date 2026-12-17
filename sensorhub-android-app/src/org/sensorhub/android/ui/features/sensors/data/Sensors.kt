@@ -150,6 +150,17 @@ object SensorRegistry {
             permissions = setOf(SensorPermission.COARSE_LOCATION),
         ),
         SensorUiEntry(
+            "battery",
+            "battery_enabled",
+            R.string.sensor_battery,
+            SensorCategory.ON_DEVICE,
+            runtime = SensorBinding.Android(
+                configure = { config, enabled -> config.activateBattery = enabled },
+                isEnabled = { it.activateBattery },
+                matchesOutput = { it is AndroidBatteryOutput },
+            ),
+        ),
+        SensorUiEntry(
             "camera",
             "cam_enabled",
             R.string.sensor_video,
@@ -263,9 +274,7 @@ object SensorRegistry {
             "template_enabled",
             R.string.sensor_template,
             SensorCategory.OTHERS,
-            runtime = SensorBinding.Dedicated("TEMPLATE_DRIVER_", "Template", SensorDriverConfigs::template),
-            permissions = setOf(SensorPermission.BLUETOOTH),
-            config = SensorUIOption.BluetoothDevice(R.string.title_select_device, "template_device_address")
+            runtime = SensorBinding.Dedicated("TEMPLATE_SENSOR", "Template", SensorDriverConfigs::template),
         )
     )
 

@@ -34,7 +34,7 @@ public class TemplateConfig extends org.sensorhub.api.sensor.SensorConfig
     }
     public String uid_extension;
 
-    public long scanIntervalMs = 10000;
+    public long samplingPeriodMs = 1000;
 
     public static String getUid() {
         Context context = SensorHubService.getContext();
