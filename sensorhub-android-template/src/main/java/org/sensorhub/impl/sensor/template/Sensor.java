@@ -16,20 +16,12 @@
 package org.sensorhub.impl.sensor.template;
 
 import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.HandlerThread;
-
-import net.opengis.sensorml.v20.PhysicalComponent;
 
 import org.sensorhub.android.SensorHubService;
 import org.sensorhub.api.sensor.SensorException;
 import org.sensorhub.impl.sensor.AbstractSensorModule;
-import org.sensorhub.impl.sensor.android.SensorMLBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.ArrayList;
 
 /**
  *
@@ -37,28 +29,20 @@ import java.util.ArrayList;
  * @since April 6, 2026
  */
 public class Sensor extends AbstractSensorModule<TemplateConfig> {
-    static final String UID_PREFIX = "urn:osh:sensor:template:driver:";
-
-    private final ArrayList<PhysicalComponent> smlComponents;
-    private final SensorMLBuilder smlBuilder;
+    static final String UID_PREFIX = "urn:osh:sensor:template:";
     static final Logger logger = LoggerFactory.getLogger(Sensor.class.getSimpleName());
+
+    // Android context for system services (BluetoothManager, UsbManager, ...); unused by the template
     private Context context;
     Output output;
-    private HandlerThread eventThread;
-    private Handler eventHandler;
-    Thread processingThread;
-    volatile boolean doProcessing = true;
-
-
-    public Sensor() {
-        this.smlComponents = new ArrayList<PhysicalComponent>();
-        this.smlBuilder = new SensorMLBuilder();
-    }
+    private Thread processingThread;
+    private volatile boolean doProcessing;
 
     @Override
     public void doInit() {
         logger.info("Initializing Sensor");
-        this.xmlID = "TEMPLATE_DRIVER_" + Build.SERIAL;
+        // Build.SERIAL is "unknown" on API 29+, so derive the XML ID from ANDROID_ID instead
+        this.xmlID = "TEMPLATE_" + TemplateConfig.getUid();
         this.uniqueID = UID_PREFIX + config.getUidWithExt();
 
         context = SensorHubService.getContext();
@@ -71,48 +55,40 @@ public class Sensor extends AbstractSensorModule<TemplateConfig> {
 
     @Override
     public void doStart() throws SensorException {
-        eventThread = new HandlerThread("TemplateThread");
-        eventThread.start();
-        eventHandler = new Handler(eventThread.getLooper());
-
-        startProcessing();
-    }
-
-    public void startProcessing() {
+        // Replace this polling loop with the real device connection and acquisition
         doProcessing = true;
-
         processingThread = new Thread(() -> {
             while (doProcessing) {
-                output.setData( "Sample Data");
-
+                output.setData("Sample Data");
                 try {
-                    Thread.sleep(100);
+                    Thread.sleep(config.samplingPeriodMs);
                 } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
+                    return;
                 }
             }
-        });
+        }, "TemplateProcessing");
         processingThread.start();
-    }
-
-    public void stopProcessing() {
-        doProcessing = false;
     }
 
     @Override
     public void doStop() {
-
-        if (eventThread != null) {
-            eventThread.quitSafely();
-            eventThread = null;
+        // Stop everything doStart started, or data keeps flowing after the module stops
+        doProcessing = false;
+        if (processingThread != null) {
+            processingThread.interrupt();
+            try {
+                processingThread.join(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            processingThread = null;
         }
-
-        eventHandler = null;
         logger.info("Sensor stopped");
     }
 
     @Override
     public boolean isConnected() {
+        // A real driver should report the device link state here
         return processingThread != null && processingThread.isAlive();
     }
 }
